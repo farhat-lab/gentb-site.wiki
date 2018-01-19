@@ -1,4 +1,4 @@
-DRAFTv1, MARTIN OWENS 2018-01-12
+```DRAFTv2, MARTIN OWENS, LUCA FRESCHI 2018-01-19```
 
 This document defines how the VCF genetic format should be extended to include a concise set of useful meta data about the genetic records in the rest of the document. This enriched format is documented here to help create an agreed exchange of data in studies.
 
@@ -13,16 +13,16 @@ Meta data in the VCF format is stored in the header file and should follow these
 
 It's not expected that researchers would write these files manually but use provided tools and modules to add and modify data mechanically. This description is thus given to help programmers make compatible readers and writers.
 
- * Lines must appear after the `##fileformat` directive and before Record header line.
- * Each header line starts with two hash symbols `##`
- * Each header lines should contain a name, value pair sperated by an equals sign.
- * All names together should be collected into a dictionary/hash structure.
- * Names should conform to the range of upper case A-Z and the under-line symbol
- * Names may appear multiple times, in this case each value should be collected into a list.
- * Simple Values are string values that continue until the end of the line.
- * Complex Values may be dictionary/hash structures specified as:
-  * Name value pair seperated by an equals sign
-  * Multiple pairs, each pair seperated with commas
+* Lines must appear after the `##fileformat` directive and before Record header line.
+* Each header line starts with two hash symbols `##`
+* Each header lines should contain a name, value pair separated by an equals sign.
+* All names together should be collected into a dictionary/hash structure.
+* Names should conform to the range of upper case A-Z and the under-line symbol
+* Names may appear multiple times, in this case each value should be collected into a list.
+* Simple Values are string values that continue until the end of the line.
+* Complex Values may be dictionary/hash structures specified as:
+  * Name value pair separated by an equals sign
+  * Multiple pairs, each pair separated with commas
   * The whole list of value pairs between a less than and greater than sign.
   * Names and values must not contain any of the symbols used in definition.
   * No escaping feature is provided in the VCF format but strings in this format can be escaped using RFC-3986 and compatible readers should be able to decode these strings.
@@ -34,7 +34,7 @@ The version and use of this format is noted in the ENRICHED header and should be
 
 |Key|Count|Required|Data|Description|
 |---|-----|--------|----|-----------|
-|ENRICHED|One|Yes|String|version of the standard being used. The format noted here should simply say '1.0'|
+|`ENRICHED`|One|*Yes*|String|version of the standard being used. The format noted here should simply say '1.0'|
 
 Strain Data
 ===========
@@ -44,6 +44,7 @@ Provide information about where the strain was processed, how the data may have 
 |Key|Count|Required|Data|Description|
 |---|-----|--------|----|-----------|
 |`STRAIN_NAME`|One|*Yes*|String|Unique name used to identify the strain.|
+|`NOTE`|Many|No|String|Any other information about the strain/sample can be given in the notes section. These notes should be specific to the strain as a whole and not to the study or resistance sub-data.|
 |`LABORATORY_NAME`|One|No|String|Name of the lab this strain is from.|
 |`RUN_ID`|Many|No|String|The unique IDs used for each of the RUNS this strain is created from.|
 |`BIOPROJECT`|Many|No|Dictionary|See below|
@@ -60,65 +61,60 @@ This required data should contain location information for the sample/strain abo
 
 |Key|Count|Required|Data|Description|
 |---:|-----|--------|----|-----------|
-|LOCATION|One|Yes|Dictionary|see below|
+|`LOCATION`|One|*Yes*|Dictionary|see below|
 
 |Key|Required|Data|Description|
 |---|--------|----|-----------|
-|COUNTRY|If no ISO|String|Name of the country from the UN Countries List.|
-|ISO|If not COUNTRY|String|The ISO code of the country.|
-|REGION|No|String|Sub-country geographic region.|
-|CITY|No|String|Name of the city inside the Country given above.|
+|`COUNTRY`|*If no ISO*|String|Name of the country from the UN Countries List.|
+|`ISO`|*If not COUNTRY*|String|The ISO code of the country.|
+|`REGION`|No|String|Sub-country geographic region.|
+|`CITY`|No|String|Name of the city inside the Country given above.|
 
 Resistance Data
 ===============
 
 Resistance information is used to describe real world tests conducted against this strain to decide if the strain is resistant to a drug.
 
- Key: DRUG
- Count: None or Many
- Required: No
- Data: List of Dictionaries
-  NAME - Name of the drug or common abbreviation. (required)
-  STATUS - A single letter saying if this strain was found to be resistant. S=Sensitive, R=Resistant, U=Unknown (required)
-  MEDIA - Growth media used, string. (optional)
-  CRITCON - The critical concentration considered for this test. An decimal number of µg/ml. (optional)
-  METHOD - The test method used, can be (DST=Drug Suseptibility Testing, MIC=Minimal Inhibitory Concentration)
-  NOTE - A single string about the test performed. (optional)
+|Key|Count|Required|Data|Description|
+|---:|-----|--------|----|-----------|
+|`DRUG`|Many|No|Dictionary|see below|
+
+|Key|Required|Data|Description|
+|---|--------|----|-----------|
+|`NAME`|*Yes*|String|Name of the drug or common abbreviation.|
+|`STATUS`|*Yes*|Enumeration|Was this strain found to be resistant. S=Sensitive, R=Resistant, U=Unknown|
+|`MEDIA`|No|String|Growth media used.|
+|`CRITCON`|No|Decimal in µg/ml|The critical concentration considered for this test.|
+|`METHOD`|No|Enumeration|The test method used. DST=Drug Susceptibility Testing, MIC=Minimal Inhibitory Concentration|
+|`NOTE`|No|String|A single line about the test performed.|
 
 Patient Data
 =============
 
- Key: PATIENT
- Count: None or One
- Required: No
- Data: Dictionary
- Dictionary Values:
-  ID - A non-identifyable patient ID used in data collation (optional)
-  SEX - Single letter sex of the patient. M=Male,F=Female,U=Unknown,O=Other (optional)
-  AGE - Age or Age range given as an integer or two integers seperated with a dash symbol. (optional)
-  HIV - Patients HIV status as a single letter. U=Unknown,P=Positive,N=Negative. (optional)
-  NOTE - Single note string about the patient (optional)
+|Key|Count|Required|Data|Description|
+|---:|-----|--------|----|-----------|
+|`PATIENT`|One|No|Dictionary|see below|
+
+|Key|Required|Data|Description|
+|---|--------|----|-----------|
+|`ID`|No|String|An unidentifiable patient ID used in data collation.|
+|`SEX`|No|Enumeration|Single letter sex of the patient. M=Male,F=Female,U=Unknown,O=Other|
+|`AGE`|No|Integer range|Age or Age range given as an integer or two integers separated with a dash symbol.|
+|`HIV`|No|Enumeration|Patients HIV status as a single letter. U=Unknown,P=Positive,N=Negative.|
+|`NOTE`|No|String|Single line about the patient.|
 
 Study/Paper Data
 ================
 
 Store any and all papers or non-paper study this data is used in, if there's existing papers, keep them and add another entry for your own paper reference as you use the data.
 
-* Key: STUDY
-* Count: None or more
-* Required: No
-* Data: List of Dictionaries
-* Dictionary Values:
- * NAME - None unique name of the paper or study (required)
- * URL - Internet address where the paper or study is hosted (required)
- * DOI - The Paper's DOI (optional)
+|Key|Count|Required|Data|Description|
+|---:|-----|--------|----|-----------|
+|`STUDY`|Many|No|Dictionary|see below|
 
-Strain/Sample Notes
-===================
+|Key|Required|Data|Description|
+|---|--------|----|-----------|
+|`NAME`|*Yes*|String|None unique name of the paper or study.|
+|`URL`|*Yes*|URL String|Internet address where the paper or study is hosted.|
+|`DOI`|No|The Paper's DOI, not used for study only.|
 
-Any other information about the strain/sample can be given in the notes section. These notes should be specific to the strain as a whole and not to the study or resistance sub-data.
-
- Key: NOTE
- Count: None or more
- Required: No
- Data: String

@@ -47,21 +47,16 @@ Provide information about where the strain was processed, how the data may have 
 |`NOTE`|Many|No|String|Any other information about the strain/sample can be given in the notes section. These notes should be specific to the strain as a whole and not to the study or resistance sub-data.|
 |`LABORATORY_NAME`|One|No|String|Name of the lab this strain is from.|
 |`RUN_ID`|Many|No|String|The unique IDs used for each of the RUNS this strain is created from.|
-|`BIOPROJECT`|Many|No|Dictionary|See below|
-
-|Key|Required|Data|Description|
-|---|--------|----|-----------|
-|`PROJECT_ID`|No|String|The Bio-project ID|
-|`SAMPLE_ID`|No|String|The Bio-sample ID, for example on NCBI|
+|`LOCATION`|One|*Yes*|Dictionary|[see below](#location-data)|
+|`DRUG`|Many|No|Dictionary|[see below](#resistance-data)|
+|`PATIENT`|One|No|Dictionary|[see below](#patient-data)|
+|`STUDY`|Many|No|Dictionary|[see below](#studyproject-data)|
+|`BIOPROJECT`|Many|No|Dictionary|[See below](#bioproject-data)|
 
 Location Data
 =============
 
 This required data should contain location information for the sample/strain about where it was collected (not where it was sequenced or where it was analysed). It should NOT include data specific to a patient or otherwise identifiable information.
-
-|Key|Count|Required|Data|Description|
-|---:|-----|--------|----|-----------|
-|`LOCATION`|One|*Yes*|Dictionary|see below|
 
 |Key|Required|Data|Description|
 |---|--------|----|-----------|
@@ -75,10 +70,6 @@ Resistance Data
 
 Resistance information is used to describe real world tests conducted against this strain to decide if the strain is resistant to a drug.
 
-|Key|Count|Required|Data|Description|
-|---:|-----|--------|----|-----------|
-|`DRUG`|Many|No|Dictionary|see below|
-
 |Key|Required|Data|Description|
 |---|--------|----|-----------|
 |`NAME`|*Yes*|String|Name of the drug or common abbreviation.|
@@ -90,10 +81,6 @@ Resistance information is used to describe real world tests conducted against th
 
 Patient Data
 =============
-
-|Key|Count|Required|Data|Description|
-|---:|-----|--------|----|-----------|
-|`PATIENT`|One|No|Dictionary|see below|
 
 |Key|Required|Data|Description|
 |---|--------|----|-----------|
@@ -108,13 +95,18 @@ Study/Paper Data
 
 Store any and all papers or non-paper study this data is used in, if there's existing papers, keep them and add another entry for your own paper reference as you use the data.
 
-|Key|Count|Required|Data|Description|
-|---:|-----|--------|----|-----------|
-|`STUDY`|Many|No|Dictionary|see below|
-
 |Key|Required|Data|Description|
 |---|--------|----|-----------|
 |`NAME`|*Yes*|String|None unique name of the paper or study.|
 |`URL`|*Yes*|URL String|Internet address where the paper or study is hosted.|
 |`DOI`|No|The Paper's DOI, not used for study only.|
 
+BioProject Data
+===============
+
+Bio project data from NCBI and similar projects can be useful for describing project sources.
+
+|Key|Required|Data|Description|
+|---|--------|----|-----------|
+|`PROJECT_ID`|No|String|The Bio-project ID|
+|`SAMPLE_ID`|No|String|The Bio-sample ID, for example on NCBI|

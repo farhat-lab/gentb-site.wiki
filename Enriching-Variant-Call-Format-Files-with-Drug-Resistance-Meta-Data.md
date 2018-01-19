@@ -27,22 +27,14 @@ It's not expected that researchers would write these files manually but use prov
   * Names and values must not contain any of the symbols used in definition.
   * No escaping feature is provided in the VCF format but strings in this format can be escaped using RFC-3986 and compatible readers should be able to decode these strings.
 
-Enriched Data
-=============
-
-The version and use of this format is noted in the ENRICHED header and should be used as the indicator to quickly tell if the file has been enriched with meta data in the given format. If it is missing, the file is considered just a normal vcf file.
-
-|Key|Count|Required|Data|Description|
-|---|-----|--------|----|-----------|
-|`ENRICHED`|One|*Yes*|String|version of the standard being used. The format noted here should simply say '1.0'|
-
-Strain Data
+Data Fields
 ===========
 
-Provide information about where the strain was processed, how the data may have been collected and formatted and it's origin.
+Each of these fields are added to the VCF header using the rules above. Dictionary sub types are listed below in their own sections.
 
 |Key|Count|Required|Data|Description|
 |---|-----|--------|----|-----------|
+|`ENRICHED`|One|*Yes*|String|Version of the standard being used. The format noted here should simply say '1.0'. The version and use of this format is noted in the ENRICHED header and should be used as the indicator to quickly tell if the file has been enriched with meta data in the given format. If it is missing, the file is considered just a normal vcf file.|
 |`STRAIN_NAME`|One|*Yes*|String|Unique name used to identify the strain.|
 |`NOTE`|Many|No|String|Any other information about the strain/sample can be given in the notes section. These notes should be specific to the strain as a whole and not to the study or resistance sub-data.|
 |`LABORATORY_NAME`|One|No|String|Name of the lab this strain is from.|

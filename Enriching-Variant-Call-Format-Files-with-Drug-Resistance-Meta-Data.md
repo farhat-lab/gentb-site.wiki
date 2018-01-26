@@ -1,4 +1,4 @@
-```DRAFTv2, MARTIN OWENS, LUCA FRESCHI 2018-01-19```
+```DRAFTv3, MARTIN OWENS, LUCA FRESCHI 2018-01-26```
 
 This document defines how the VCF genetic format should be extended to include a concise set of useful meta data about the genetic records in the rest of the document. This enriched format is documented here to help create an agreed exchange of data in studies.
 
@@ -37,13 +37,16 @@ Each of these fields are added to the VCF header using the rules above. Dictiona
 |`ENRICHED`|One|*Yes*|String|Version of the standard being used. The format noted here should simply say '1.0'. The version and use of this format is noted in the ENRICHED header and should be used as the indicator to quickly tell if the file has been enriched with meta data in the given format. If it is missing, the file is considered just a normal vcf file.|
 |`STRAIN_NAME`|One|*Yes*|String|Unique name used to identify the strain.|
 |`NOTE`|Many|No|String|Any other information about the strain/sample can be given in the notes section. These notes should be specific to the strain as a whole and not to the study or resistance sub-data.|
-|`LABORATORY_NAME`|One|No|String|Name of the lab this strain is from.|
+|`LAB_NAME`|One|No|String|Name of the lab this strain is from.|
 |`RUN_ID`|Many|No|String|The unique IDs used for each of the RUNS this strain is created from.|
+|`SAMPLE_ID`|One|No|String|The public ID which identifies this data with a databank. If missing, data should be considered non-public unless otherwise known.|
+|`PROJECT_ID`|Many|No|String|The public ID of any known projects this sample is collected under.|
+|`GENEBANK`|One|No|Enumeration|The public location where the sample is known. Can be: NCBI,EBI,DDBJ,OTHER|
 |`LOCATION`|One|*Yes*|Dictionary|[see below](#location-data)|
 |`DRUG`|Many|No|Dictionary|[see below](#resistance-data)|
 |`PATIENT`|One|No|Dictionary|[see below](#patient-data)|
 |`STUDY`|Many|No|Dictionary|[see below](#studyproject-data)|
-|`BIOPROJECT`|Many|No|Dictionary|[See below](#bioproject-data)|
+|`SAMPLE`|Many|No|Dictionary|[See below](#sample-data)|
 
 Location Data
 =============
@@ -53,9 +56,9 @@ This required data should contain location information for the sample/strain abo
 |Key|Required|Data|Description|
 |---|--------|----|-----------|
 |`COUNTRY`|*If no ISO*|String|Name of the country from the UN Countries List.|
-|`ISO`|*If not COUNTRY*|String|The ISO code of the country.|
-|`REGION`|No|String|Sub-country geographic region.|
-|`CITY`|No|String|Name of the city inside the Country given above.|
+|`ISO`|*If not COUNTRY*|String|The Strictly ISO 3166-1.1 code of the country in upper case.|
+|`PROVINCE`|No|String|Sub-country geographic region. It should attempt to use the UN/LOCODE two letter state/province designation.|
+|`CITY`|No|String|Name of the city inside the Country given above. It should attempt to use the UN/LOCODE city name and spelling for consistency.|
 
 Resistance Data
 ===============
@@ -92,13 +95,3 @@ Store any and all papers or non-paper study this data is used in, if there's exi
 |`NAME`|*Yes*|String|None unique name of the paper or study.|
 |`URL`|*Yes*|URL String|Internet address where the paper or study is hosted.|
 |`DOI`|No|The Paper's DOI, not used for study only.|
-
-BioProject Data
-===============
-
-Bio project data from NCBI and similar projects can be useful for describing project sources.
-
-|Key|Required|Data|Description|
-|---|--------|----|-----------|
-|`PROJECT_ID`|No|String|The Bio-project ID|
-|`SAMPLE_ID`|No|String|The Bio-sample ID, for example on NCBI|

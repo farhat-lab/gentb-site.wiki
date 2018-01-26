@@ -42,7 +42,7 @@ Each of these fields are added to the VCF header using the rules above. Dictiona
 |`SAMPLE_ID`|One|No|String|The public ID which identifies this data with a databank. If missing, data should be considered non-public unless otherwise known.|
 |`PROJECT_ID`|Many|No|String|The public ID of any known projects this sample is collected under.|
 |`GENEBANK`|One|No|Enumeration|The public location where the sample is known. Can be: NCBI,EBI,DDBJ,OTHER|
-|`CREATED`|One|No|ISO date when this sample/strain was created.|
+|`CREATED`|One|No|Date|ISO date when this sample/strain was created.|
 |`LOCATION`|One|*Yes*|Dictionary|[see below](#location-data)|
 |`DRUG`|Many|No|Dictionary|[see below](#resistance-data)|
 |`PATIENT`|One|No|Dictionary|[see below](#patient-data)|

@@ -36,14 +36,14 @@ Each of these fields are added to the VCF header using the rules above. Dictiona
 |---|-----|--------|----|-----------|
 |`ENRICHED`|One|*Yes*|String|Version of the standard being used. The format noted here should simply say '1.0'. The version and use of this format is noted in the ENRICHED header and should be used as the indicator to quickly tell if the file has been enriched with meta data in the given format. If it is missing, the file is considered just a normal vcf file.|
 |`STRAIN_NAME`|One|*Yes*|String|Unique name used to identify the strain.|
+|`LOCATION`|One|*Yes*|Dictionary|[see below](#location-data)|
+|`CREATED`|One|No|Date|ISO date when this sample/strain was created.|
 |`NOTE`|Many|No|String|Any other information about the strain/sample can be given in the notes section. These notes should be specific to the strain as a whole and not to the study or resistance sub-data.|
 |`LAB_NAME`|One|No|String|Name of the lab this strain is from.|
 |`RUN_ID`|Many|No|String|The unique IDs used for each of the RUNS this strain is created from.|
 |`SAMPLE_ID`|One|No|String|The public ID which identifies this data with a databank. If missing, data should be considered non-public unless otherwise known.|
 |`PROJECT_ID`|Many|No|String|The public ID of any known projects this sample is collected under.|
 |`GENEBANK`|One|No|Enumeration|The public location where the sample is known. Can be: NCBI,EBI,DDBJ,OTHER|
-|`CREATED`|One|No|Date|ISO date when this sample/strain was created.|
-|`LOCATION`|One|*Yes*|Dictionary|[see below](#location-data)|
 |`DRUG`|Many|No|Dictionary|[see below](#resistance-data)|
 |`PATIENT`|One|No|Dictionary|[see below](#patient-data)|
 |`STUDY`|Many|No|Dictionary|[see below](#studyproject-data)|

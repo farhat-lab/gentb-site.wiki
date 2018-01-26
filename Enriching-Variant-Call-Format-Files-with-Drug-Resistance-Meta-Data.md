@@ -46,7 +46,6 @@ Each of these fields are added to the VCF header using the rules above. Dictiona
 |`DRUG`|Many|No|Dictionary|[see below](#resistance-data)|
 |`PATIENT`|One|No|Dictionary|[see below](#patient-data)|
 |`STUDY`|Many|No|Dictionary|[see below](#studyproject-data)|
-|`SAMPLE`|Many|No|Dictionary|[See below](#sample-data)|
 
 Location Data
 =============
@@ -55,10 +54,12 @@ This required data should contain location information for the sample/strain abo
 
 |Key|Required|Data|Description|
 |---|--------|----|-----------|
-|`COUNTRY`|*If no ISO*|String|Name of the country from the UN Countries List.|
-|`ISO`|*If not COUNTRY*|String|The Strictly ISO 3166-1.1 code of the country in upper case.|
-|`PROVINCE`|No|String|Sub-country geographic region. It should attempt to use the UN/LOCODE two letter state/province designation.|
+|`COUNTRY`|*Yes*|String|Name of the country from the UN/LOCODE Countries List.|
+|`STATE`|No|String|Province or state inside the country. It should attempt to use the UN/LOCODE name and spelling for consistency.|
 |`CITY`|No|String|Name of the city inside the Country given above. It should attempt to use the UN/LOCODE city name and spelling for consistency.|
+|`LOCODE`|No|String|The LOCODE designation for this country (two letters) or country and city (five letters) see UN/LOCODE list.|
+|`LON`|No|Decimal|Longitude location of the City if available.|
+|`LAT`|No|Decimal|Latitude location of the City if available.|
 
 Resistance Data
 ===============

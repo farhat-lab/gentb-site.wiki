@@ -1,5 +1,7 @@
 ```DRAFTv3, MARTIN OWENS, LUCA FRESCHI 2018-01-26```
 
+<img align="left" src="https://raw.githubusercontent.com/farhat-lab/gentb-site/7d347bdf7b59f8b70260596d8661b8b53977770d/apps/mutations/static/images/evcf.svg?sanitize=true">
+
 This document defines how the VCF genetic format should be extended to include a concise set of useful meta data about the genetic records in the rest of the document. This enriched format is documented here to help create an agreed exchange of data in studies.
 
 This extends version 4.2[1] of the VCF format with new and useful field formats for add in-place meta data about strains.

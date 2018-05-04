@@ -46,7 +46,7 @@ Each of these fields are added to the VCF header using the rules above. Dictiona
 |`SAMPLE_ID`|One|No|String|The public ID which identifies this data with a databank. If missing, data should be considered non-public unless otherwise known.|
 |`PROJECT_ID`|Many|No|String|The public ID of any known projects this sample is collected under.|
 |`GENEBANK`|One|No|Enumeration|The public location where the sample is known. Can be: NCBI,EBI,DDBJ,OTHER|
-|`LINEAGE`|Many|No|String|Ordered lineage list. First should be the most generic lineage and the last should be the most specific. Format may be any string, but a version string is considered ideal. e.g. "4.8.2" would be lineage 4, sub-lineage 8, sub-sub-lineage 2 and etc.|
+|`LINEAGE`|One|No|String|A list of categories separated by periods from most generic to most specific. For example lineage4.9.2 in TB would be "4.9.2" in this field and would represent main lineage of 4, and sub-lineage 4.9 etc. Where lineages have names, separate each name with a period.|
 |`DRUG`|Many|No|Dictionary|[see below](#resistance-data)|
 |`PATIENT`|One|No|Dictionary|[see below](#patient-data)|
 |`STUDY`|Many|No|Dictionary|[see below](#studyproject-data)|

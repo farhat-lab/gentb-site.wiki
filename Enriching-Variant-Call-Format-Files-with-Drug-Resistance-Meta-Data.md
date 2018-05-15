@@ -1,4 +1,4 @@
-```DRAFTv4, MARTIN OWENS, LUCA FRESCHI 2018-05-04```
+```DRAFTv4, MARTIN OWENS, LUCA FRESCHI 2018-05-15```
 
 <img align="left" src="https://raw.githubusercontent.com/farhat-lab/gentb-site/7d347bdf7b59f8b70260596d8661b8b53977770d/apps/mutations/static/images/evcf.svg?sanitize=true">
 
@@ -74,7 +74,7 @@ Resistance information is used to describe real world tests conducted against th
 |---|--------|----|-----------|
 |`NAME`|*Yes*|String|Name of the drug or common abbreviation.|
 |`STATUS`|*Yes*|Enumeration|Was this strain found to be resistant. S=Sensitive, R=Resistant, U=Unknown|
-|`MEDIA`|No|String|Growth media used.|
+|`MEDIA`|No|String|Specific growth media used. i.e. m7h10, LJ, etc|
 |`CRITCON`|No|Decimal in µg/ml|The critical concentration considered for this test.|
 |`TESTCON`|No|Decimal in µg/ml|The tested concentration for MIC experiments (CONC).|
 |`METHOD`|No|Enumeration|The test method used. DST=Drug Susceptibility Testing, MIC=Minimal Inhibitory Concentration|

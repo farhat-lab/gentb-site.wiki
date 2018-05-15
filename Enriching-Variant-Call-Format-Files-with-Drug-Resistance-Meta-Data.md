@@ -76,6 +76,7 @@ Resistance information is used to describe real world tests conducted against th
 |`STATUS`|*Yes*|Enumeration|Was this strain found to be resistant. S=Sensitive, R=Resistant, U=Unknown|
 |`MEDIA`|No|String|Growth media used.|
 |`CRITCON`|No|Decimal in µg/ml|The critical concentration considered for this test.|
+|`TESTCON`|No|Decimal in µg/ml|The tested concentration for MIC experiments (CONC).|
 |`METHOD`|No|Enumeration|The test method used. DST=Drug Susceptibility Testing, MIC=Minimal Inhibitory Concentration|
 |`NOTE`|No|String|A single line about the test performed.|
 

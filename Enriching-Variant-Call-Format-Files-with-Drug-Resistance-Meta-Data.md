@@ -1,4 +1,4 @@
-```DRAFTv4, MARTIN OWENS, LUCA FRESCHI 2018-05-15```
+```DRAFTv5, MARTIN OWENS, LUCA FRESCHI 2018-10-19```
 
 <img align="left" src="https://raw.githubusercontent.com/farhat-lab/gentb-site/7d347bdf7b59f8b70260596d8661b8b53977770d/apps/mutations/static/images/evcf.svg?sanitize=true">
 
@@ -37,14 +37,15 @@ Each of these fields are added to the VCF header using the rules above. Dictiona
 |Key|Count|Required|Data|Description|
 |---|-----|--------|----|-----------|
 |`ENRICHED`|One|*Yes*|String|Version of the standard being used. The format noted here should simply say '1.0'. The version and use of this format is noted in the ENRICHED header and should be used as the indicator to quickly tell if the file has been enriched with meta data in the given format. If it is missing, the file is considered just a normal vcf file.|
-|`STRAIN_NAME`|One|*Yes*|String|Unique name used to identify the strain.|
+|`ISOLATE_NAME`|One|*Yes*|String|Unique name used to identify the isolate.|
 |`LOCATION`|One|*Yes*|Dictionary|[see below](#location-data)|
-|`CREATED`|One|No|Date|ISO date when this sample/strain was created.|
-|`NOTE`|Many|No|String|Any other information about the strain/sample can be given in the notes section. These notes should be specific to the strain as a whole and not to the study or resistance sub-data.|
-|`LAB_NAME`|One|No|String|Name of the lab this strain is from.|
-|`RUN_ID`|Many|No|String|The unique IDs used for each of the RUNS this strain is created from.|
+|`CREATED`|One|No|Date|ISO date when this sample/isolate was created.|
+|`NOTE`|Many|No|String|Any other information about the isolate/sample can be given in the notes section. These notes should be specific to the isolate as a whole and not to the study or resistance sub-data.|
+|`LAB_NAME`|One|No|String|Name of the lab this isolate is from.|
+|`RUN_ID`|Many|No|String|The unique IDs used for each of the RUNS this isolate is created from.|
 |`SAMPLE_ID`|One|No|String|The public ID which identifies this data with a databank. If missing, data should be considered non-public unless otherwise known.|
 |`PROJECT_ID`|Many|No|String|The public ID of any known projects this sample is collected under.|
+|`STRAIN_ID`|One|No|String|A unique ID used to identify other isolates which together will make a strain. This field is rarely used and most of the time ISOLATE_NAME is sufficient.|
 |`GENEBANK`|One|No|Enumeration|The public location where the sample is known. Can be: NCBI,EBI,DDBJ,OTHER|
 |`LINEAGE`|One|No|String|A list of categories separated by periods from most generic to most specific. For example lineage4.9.2 in TB would be "4.9.2" in this field and would represent main lineage of 4, and sub-lineage 4.9 etc. Where lineages have names, separate each name with a period.|
 |`DRUG`|Many|No|Dictionary|[see below](#resistance-data)|
@@ -52,9 +53,9 @@ Each of these fields are added to the VCF header using the rules above. Dictiona
 |`STUDY`|Many|No|Dictionary|[see below](#studyproject-data)|
 
 Location Data
-=============
+-------------
 
-This required data should contain location information for the sample/strain about where it was collected (not where it was sequenced or where it was analysed). It should NOT include data specific to a patient or otherwise identifiable information.
+This required data should contain location information for the sample/isolate about where it was collected (not where it was sequenced or where it was analysed). It should NOT include data specific to a patient or otherwise identifiable information.
 
 |Key|Required|Data|Description|
 |---|--------|----|-----------|
@@ -65,15 +66,15 @@ This required data should contain location information for the sample/strain abo
 |`LON`|No|Decimal|Longitude location of the City if available.|
 |`LAT`|No|Decimal|Latitude location of the City if available.|
 
-Resistance Data
-===============
+Resistance Phenotype Data
+-------------------------
 
-Resistance information is used to describe real world tests conducted against this strain to decide if the strain is resistant to a drug.
+Resistance phenotype information is used to describe real world tests conducted against this isolate to decide if the isolate is resistant to a drug or not.
 
 |Key|Required|Data|Description|
 |---|--------|----|-----------|
 |`NAME`|*Yes*|String|Name of the drug or common abbreviation.|
-|`STATUS`|*Yes*|Enumeration|Was this strain found to be resistant. S=Sensitive, R=Resistant, U=Unknown|
+|`STATUS`|*Yes*|Enumeration|Was this isolate found to be resistant. S=Sensitive, R=Resistant, U=Unknown|
 |`MEDIA`|No|String|Specific growth media used. i.e. m7h10, LJ, etc|
 |`CRITCON`|No|Decimal in µg/ml|The critical concentration considered for this test.|
 |`TESTCON`|No|Decimal in µg/ml|The tested concentration for MIC experiments (CONC).|
@@ -81,7 +82,7 @@ Resistance information is used to describe real world tests conducted against th
 |`NOTE`|No|String|A single line about the test performed.|
 
 Patient Data
-=============
+------------
 
 |Key|Required|Data|Description|
 |---|--------|----|-----------|
@@ -92,7 +93,7 @@ Patient Data
 |`NOTE`|No|String|Single line about the patient.|
 
 Study/Paper Data
-================
+----------------
 
 Store any and all papers or non-paper study this data is used in, if there's existing papers, keep them and add another entry for your own paper reference as you use the data.
 
@@ -101,3 +102,32 @@ Store any and all papers or non-paper study this data is used in, if there's exi
 |`NAME`|*Yes*|String|None unique name of the paper or study.|
 |`URL`|*Yes*|URL String|Internet address where the paper or study is hosted.|
 |`DOI`|No|The Paper's DOI, not used for study only.|
+
+Converting to Tabulated Formats
+===============================
+
+Many tools, scripts and processes require that this information be presented to them without the mutation/vcf data or require that it be presented in a tabulated way. For this we suggest this set of headers cross referenced into a number of tables where needed. All formats are the same as the enriched fields above.
+
+All blank fields (where data does not exist) may be denoted with an empty string and should be considered as `NULL`.
+
+Text fields with multiple lines may encode their line feeds with RFC-3986 notation (%A0) or by using enclosed double quotes (see RFC-4180) readers should be able to decode both.
+
+Details Tabulated File
+----------------------
+
+A csv or tsv file containing the following headers considered case sensitive.
+
+`ISOLATE_ID|SAMPLE_ID|RUN_IDs|PROJECT_IDs|STRAIN_ID|CREATED|COUNTRY|STATE|CITY|LOCODE|LON|LAT|NOTEs|LAB_NAME|GENEBANK|LINEAGE|PATIENT_ID|SEX|AGE|HIV|PATIENT_NOTE|STUDY_NAME|STUDY_URL|STUDY_DOI`
+
+|Key|Description|
+|---|-----------|
+|RUN_IDs|A space separated list of RUN_ID strings.|
+|PROJECT_IDs|A space separated list of PROJECT_ID strings.|
+|NOTEs|A concatenation of all NOTE entries.|
+
+Phenotype Tabulated File
+------------------------
+
+A csv or tsv file containing the following headers considered case sensitive.
+
+`ISOLATE_ID|NAME|STATUS|MEDIA|CRITCON|TESTCON|METHOD|NOTE`

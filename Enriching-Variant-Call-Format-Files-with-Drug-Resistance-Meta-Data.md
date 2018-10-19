@@ -131,3 +131,26 @@ Phenotype Tabulated File
 A csv or tsv file containing the following headers considered case sensitive. All fields come from the [Resistance Phenotype Data](#resistance-phenotype-data) table above.
 
 `ISOLATE_ID|DRUG_NAME|STATUS|MEDIA|CRITCON|TESTCON|METHOD|NOTE`
+
+Converting to Structured Formats
+================================
+
+It may be useful to separate the VCF data from the meta data presented here. To do so you may use `yaml` or `json` to represent the dictionary structure or a list of dictionary structures of the above fields exactly as denoted above. `XML` may be used using a json to xml converter, but is not covered by this document.
+
+Fields which are flat scalars (strings, integers, etc) should be represented as such in the data. While fields that contain sub-fields such as `LOCATION` should be represented with a dictionary. Fields which allow for **Many** of that field should use a list structure for example `PROJECT_ID` in the example below.
+
+Structured Example
+------------------
+
+```[
+  {
+    'ISOLATE_NAME': 'EIN440001',
+    'LOCATION': {
+        'COUNTRY': 'UK',
+        ...
+    }
+    'PROJECT_ID': ['PRJ001', 'PRJ005', ...],
+    'NOTE': ['NOTE ONE', 'NOTE TWO', ...],
+    ...
+  }
+]```

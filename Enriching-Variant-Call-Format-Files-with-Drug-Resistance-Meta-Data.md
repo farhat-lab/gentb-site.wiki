@@ -48,9 +48,9 @@ Each of these fields are added to the VCF header using the rules above. Dictiona
 |`STRAIN_ID`|One|No|String|A unique ID used to identify other isolates which together will make a strain. This field is rarely used and most of the time ISOLATE_NAME is sufficient.|
 |`GENEBANK`|One|No|Enumeration|The public location where the sample is known. Can be: NCBI,EBI,DDBJ,OTHER|
 |`LINEAGE`|One|No|String|A list of categories separated by periods from most generic to most specific. For example lineage4.9.2 in TB would be "4.9.2" in this field and would represent main lineage of 4, and sub-lineage 4.9 etc. Where lineages have names, separate each name with a period.|
-|`DRUG`|Many|No|Dictionary|[see below](#resistance-data)|
+|`DRUG`|Many|No|Dictionary|[see below](#resistance-phenotype-data)|
 |`PATIENT`|One|No|Dictionary|[see below](#patient-data)|
-|`STUDY`|Many|No|Dictionary|[see below](#studyproject-data)|
+|`STUDY`|Many|No|Dictionary|[see below](#studypaper-data)|
 
 Location Data
 -------------
@@ -115,7 +115,7 @@ Text fields with multiple lines may encode their line feeds with RFC-3986 notati
 Details Tabulated File
 ----------------------
 
-A csv or tsv file containing the following headers considered case sensitive.
+A csv or tsv file containing the following headers considered case sensitive. This is a combination of the [Data Fields](#data-fields), [Location Data](#location-data), [Patient Data](#patient-data) and [Study/Paper Data](#studypaper-data) tables above.
 
 `ISOLATE_ID|SAMPLE_ID|RUN_IDs|PROJECT_IDs|STRAIN_ID|CREATED|COUNTRY|STATE|CITY|LOCODE|LON|LAT|NOTEs|LAB_NAME|GENEBANK|LINEAGE|PATIENT_ID|SEX|AGE|HIV|PATIENT_NOTE|STUDY_NAME|STUDY_URL|STUDY_DOI`
 
@@ -128,6 +128,6 @@ A csv or tsv file containing the following headers considered case sensitive.
 Phenotype Tabulated File
 ------------------------
 
-A csv or tsv file containing the following headers considered case sensitive.
+A csv or tsv file containing the following headers considered case sensitive. All fields come from the [Resistance Phenotype Data](#resistance-phenotype-data) table above.
 
-`ISOLATE_ID|NAME|STATUS|MEDIA|CRITCON|TESTCON|METHOD|NOTE`
+`ISOLATE_ID|DRUG_NAME|STATUS|MEDIA|CRITCON|TESTCON|METHOD|NOTE`
